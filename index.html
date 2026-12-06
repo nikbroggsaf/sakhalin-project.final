@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редкие виды Сахалинской области</title>
+
+  <style>
+    :root {
+      --green: #174d3a;
+      --dark: #10372b;
+      --cream: #f4f7f1;
+      --text: #20302a;
+      --red: #a83232;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ===== Вступительная анимация при загрузке ===== */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--dark), #0d4d38);
+      animation: introFade .8s ease 2.1s both;
+    }
+
+    .intro-overlay.hide { display: none; }
+
+    .intro-leaf {
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      border-radius: 50%;
+      background: #4f896b;
+      box-shadow: 0 0 0 0 #4f896b80;
+      animation: pulse 1.2s ease infinite;
+    }
+
+    .intro-overlay p {
+      position: absolute;
+      bottom: 24%;
+      color: white;
+      letter-spacing: .12em;
+      animation: appear 1s ease .3s both;
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 #4f896b80; }
+      70%  { box-shadow: 0 0 0 26px #4f896b00; }
+      100% { box-shadow: 0 0 0 0 #4f896b00; }
+    }
+
+    @keyframes introFade {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* ===== Главная (лендинг) ===== */
+    .hero {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      border-radius: 18px;
+      color: white;
+      background:
+        linear-gradient(#092b20b0, #092b20b0),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+    }
+
+    .hero h2 {
+      margin: 0;
+      color: white;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      animation: heroIn .8s ease .1s both;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 16px auto;
+      font-size: 1.15rem;
+      animation: heroIn .8s ease .45s both;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 14px 30px;
+      border: 0;
+      border-radius: 30px;
+      color: white;
+      background: var(--red);
+      font-size: 1.05rem;
+      cursor: pointer;
+      animation: heroIn .8s ease .8s both;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px #0004;
+    }
+
+    .hero-ornament {
+      width: 70px;
+      height: 3px;
+      margin: 0 auto;
+      border-radius: 3px;
+      background: #f4f7f1;
+      animation: growLine .9s ease .7s both;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(26px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes growLine {
+      from { width: 0; opacity: 0; }
+      to   { width: 70px; opacity: 1; }
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .hero-facts div {
+      padding: 16px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 5px 18px #183b2d12;
+      animation: heroIn .7s ease both;
+    }
+
+    .hero-facts div:nth-child(1) { animation-delay: 1s; }
+    .hero-facts div:nth-child(2) { animation-delay: 1.2s; }
+    .hero-facts div:nth-child(3) { animation-delay: 1.4s; }
+
+    .hero-facts b {
+      display: block;
+      color: var(--green);
+      font-size: 1.4rem;
+    }
+
+    header {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      padding: 60px 20px;
+      color: white;
+      text-align: center;
+      background:
+        linear-gradient(#092b20a8, #092b20a8),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4rem);
+      animation: appear .9s ease both;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 14px auto 0;
+      font-size: 1.15rem;
+      animation: appear 1.2s ease both;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--dark);
+      box-shadow: 0 3px 12px #0002;
+    }
+
+    .tab-button {
+      border: 0;
+      border-radius: 20px;
+      padding: 10px 16px;
+      color: white;
+      background: transparent;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .25s, transform .25s;
+    }
+
+    .tab-button:hover { transform: translateY(-2px); }
+    .tab-button.active { background: #4f896b; }
+
+    main {
+      width: min(1050px, 92%);
+      margin: 30px auto;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: appear .45s ease both;
+    }
+
+    .tab-panel.active { display: block; }
+
+    h2 { color: var(--green); }
+
+    .intro, .info-card {
+      padding: 22px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 5px 18px #183b2d12;
+    }
+
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .species-card {
+      overflow: hidden;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 5px 18px #183b2d18;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .species-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px #183b2d2a;
+    }
+
+    .species-card img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #dce8df;
+    }
+
+    .species-card div { padding: 16px; }
+    .species-card h3 { margin: 8px 0; color: var(--green); }
+
+    .label {
+      display: inline-block;
+      padding: 3px 10px;
+      color: white;
+      background: var(--red);
+      border-radius: 20px;
+      font-size: .85rem;
+    }
+
+    /* ===== Мини-видео ===== */
+    .video-card {
+      padding: 18px;
+      margin: 26px 0;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 5px 18px #183b2d12;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 12px;
+      background: #dce8df;
+    }
+
+    .video-card figcaption {
+      margin-top: 10px;
+      font-size: .9rem;
+      color: #4d5f55;
+    }
+
+    /* ===== Вопросы и ответы ===== */
+    .faq-item {
+      margin: 12px 0;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 5px 18px #183b2d12;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 16px 18px;
+      color: var(--green);
+      font-weight: bold;
+      font-size: 1.05rem;
+      cursor: pointer;
+      list-style: none;
+      transition: background .2s;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::before {
+      content: "+";
+      display: inline-block;
+      width: 1.4em;
+      color: var(--red);
+      font-weight: bold;
+      transition: transform .25s;
+    }
+
+    .faq-item[open] summary::before { transform: rotate(45deg); }
+
+    .faq-item summary:hover { background: #eef4ef; }
+
+    .faq-item .faq-body { padding: 0 18px 16px 46px; }
+
+    .photo-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .photo-row img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform .3s;
+    }
+
+    .photo-row img:hover { transform: scale(1.03); }
+
+    footer {
+      padding: 22px;
+      color: white;
+      text-align: center;
+      background: var(--dark);
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-leaf">🌿</div>
+    <p>ЖИВАЯ ПРИРОДА САХАЛИНА</p>
+  </div>
+
+  <header>
+    <div>
+      <h1>Живая природа Сахалина</h1>
+      <p>Редкие и исчезающие виды красной книги,из Сахалинской области и почему важно их сохранять</p>
+    </div>
+  </header>
+
+  <nav aria-label="Разделы сайта">
+    <button class="tab-button active" data-tab="home">Главная</button>
+    <button class="tab-button" data-tab="about">О проекте</button>
+    <button class="tab-button" data-tab="region">Природа региона</button>
+    <button class="tab-button" data-tab="species">Редкие виды</button>
+    <button class="tab-button" data-tab="protection">Как помочь</button>
+    <button class="tab-button" data-tab="faq">Вопросы и ответы</button>
+    <button class="tab-button" data-tab="sources">Источники</button>
+  </nav>
+
+  <main>
+    <section class="tab-panel active" id="home">
+      <div class="hero">
+        <div>
+          <h2>Остров, который нужно сберечь</h2>
+          <div class="hero-ornament"></div>
+          <p>На Сахалине и Курилах живут виды, которых нет больше нигде в России. Узнайте, кто из них на грани исчезновения и как каждый может помочь.</p>
+          <button class="hero-button" data-goto="species">Смотреть редкие виды</button>
+        </div>
+      </div>
+      <div class="hero-facts">
+        <div><b>2</b><br>острова-крупняки: Сахалин и Кунашир — последние пристанища самых редких видов</div>
+        <div><b>20+</b><br>охраняемых территорий: заповедники, заказники и памятники природы области</div>
+        <div><b>Вы</b><br>даже один человек может помочь: не беспокоить, не рвать, не мусорить</div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="about">
+      <h2>О проекте</h2>
+      <div class="intro">
+        <p><strong>Цель проекта:</strong> познакомить читателей с редкими видами Сахалинской области и мерами их охраны.</p>
+        <p><strong>Задачи:</strong> изучить особенности природы региона, найти сведения о редких видах и объяснить, как человек может беречь природу.</p>
+        <p><strong>Автор:</strong> Костин Никита А., 10Б.Маоу СОШ №5.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="region">
+      <h2>Особенности природы региона</h2>
+      <div class="intro">
+        <p>Сахалинская область включает в себя остров Сахалин, Курильские острова и небольшие острова вокруг них. Здесь встречаются леса, горы, реки, озёра, болота и морские побережья.</p>
+        <p>Островное положение и разнообразие природных условий создают места обитания для разных видов. Некоторые из них уязвимы из-за ограниченного ареала и изменений среды.</p>
+      </div>
+      <div class="photo-row">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80" alt="Горный пейзаж">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Лесной пейзаж">
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="Морское побережье">
+      </div>
+    </section>
+
+    <section class="tab-panel" id="species">
+      <h2>Редкие виды из красной книги</h2>
+      <p></p>
+
+      <figure class="video-card">
+        <iframe class="video-frame"
+          src="https://www.youtube.com/embed/r8aSqXv5eTE"
+          title="Мини-ролик: рыбный филин"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+        <figcaption>Мини-ролик: рыбный филин — самая крупная сова мира, обитающая и на Сахалине. Источник: YouTube, канал «Уссурийская тайга», автор съёмки Пётр Маметьев.</figcaption>
+      </figure>
+
+      <div class="species-grid">
+        <article class="species-card">
+          <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" alt="Птица в естественной среде">
+          <div>
+            <span class="label">Птица</span>
+            <h3>Название вида 1</h3>
+            <p><strong>Место обитания:</strong> добавьте проверенные сведения.</p>
+            <p><strong>Угрозы:</strong> укажите по источнику.</p>
+          </div>
+        </article>
+
+        <article class="species-card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80" alt="Лесное местообитание">
+          <div>
+            <span class="label">Растение</span>
+            <h3>Название вида 2</h3>
+            <p><strong>Место обитания:</strong> добавьте проверенные сведения.</p>
+            <p><strong>Охрана:</strong> укажите меры из Красной книги.</p>
+          </div>
+        </article>
+
+        <article class="species-card">
+          <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80" alt="Животное в природе">
+          <div>
+            <span class="label">Животное</span>
+            <h3>Название вида 3</h3>
+            <p><strong>Место обитания:</strong> добавьте проверенные сведения.</p>
+            <p><strong>Почему редкий:</strong> кратко объясните по источникам.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="protection">
+      <h2>Как помочь природе?</h2>
+      <div class="info-card">
+        <ul>
+          <li>Не беспокоить диких животных и не разорять гнёзда.</li>
+          <li>Не собирать редкие растения.</li>
+          <li>Не оставлять мусор и соблюдать правила заповедных территорий.</li>
+          <li>Не публиковать точные координаты уязвимых мест обитания.</li>
+          <li>Рассказывать о природе, используя проверенные сведения.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="faq">
+      <h2>Вопросы и ответы</h2>
+
+      <details class="faq-item">
+        <summary>Почему Красная книга «красная» и что это значит?</summary>
+        <div class="faq-body">
+          Красный цвет — сигнал тревоги и опасности: книга объединяет виды, которым угрожает исчезновение. В неё попадают животные и растения, чья численность сократилась настолько, что без охраны они могут пропасть навсегда. Красная книга — не просто список, а официальный документ: для видов из неё устанавливаются запреты и особые меры охраны.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как вид попадает в Красную книгу Сахалинской области?</summary>
+        <div class="faq-body">
+          Учёные-биологи собирают данные о численности вида, площади его обитания и угрозах, затем комиссия специалистов оценивает, насколько велик риск исчезновения. Если риск признан высоким, вид официально вносят в региональный список, а список утверждает правительство области. Периодически книгу пересматривают: кого-то добавляют, а кто-то, наоборот, «выздоравливает» и выходит из списка.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Почему на Сахалине и Курилах так много редких видов?</summary>
+        <div class="faq-body">
+          Островные территории — особый случай: живые сообщества здесь изолированы от материка, и у многих видов небольшие ареалы. Такие «островные» популяции легко выбить даже небольшой угрозой — вырубкой, пожаром или браконьерством, ведь на материке соседи могли бы восстановить численность за счёт переселенцев, а на острове помощи ждать неоткуда.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Можно ли сорвать цветок или взять домой животное из Красной книги?</summary>
+        <div class="faq-body">
+          Нельзя. Сбор, добыча и торговля видами из Красной книги запрещены законом, за нарушение предусмотрена ответственность — вплоть до уголовной, если вред виду значительный. Даже «всего один цветочек» наносит урон: редкие растения часто растут маленькими группками, и каждое сорванное растение не оставляет семян для восстановления.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Что делать, если встретил редкое животное в природе?</summary>
+        <div class="faq-body">
+          Главное правило — не приближаться и не тревожить: дайте животному уйти самому. Сфотографируйте издалека (если получится), запомните место и сообщите о встрече в дирекцию ближайшего заповедника или заказника, в лесное хозяйство или в областное министерство экологии. Сотрудники сами проверят информацию и при необходимости организуют охрану этого места.
+        </div>
+      </details>
+    </section>
+
+    <section class="tab-panel" id="sources">
+      <h2>Источники</h2>
+      <div class="info-card">
+        <ol>
+          <li>Укажите точное название и год издания Красной книги Сахалинской области.</li>
+          <li>Добавьте ссылки на официальные сайты природоохранных организаций.</li>
+          <li>Укажите научные статьи и справочники, которыми пользовались.</li>
+          <li>Для фотографий проверьте лицензию и добавьте источник изображения.</li>
+          <li>Для видео укажите платформу, название ролика и автора съёмки.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Индивидуальный проект, 10 "Б" класс · Автор: Костин Никита Александрович · 2027</p>
+  </footer>
+
+  <script>
+    // Скрытие вступительного оверлея после анимации
+    const introOverlay = document.getElementById("introOverlay");
+    introOverlay.addEventListener("animationend", () => {
+      introOverlay.classList.add("hide");
+    });
+
+    // Переключение вкладок
+    const buttons = document.querySelectorAll(".tab-button");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    function showTab(tabId) {
+      buttons.forEach((item) => item.classList.remove("active"));
+      panels.forEach((panel) => panel.classList.remove("active"));
+
+      const targetButton = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
+      if (targetButton) targetButton.classList.add("active");
+
+      document.getElementById(tabId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => showTab(button.dataset.tab));
+    });
+
+    // Кнопка на главной ведёт во вкладку «Редкие виды»
+    document.querySelectorAll("[data-goto]").forEach((element) => {
+      element.addEventListener("click", () => showTab(element.dataset.goto));
+    });
+  </script>
+</body>
+</html>
